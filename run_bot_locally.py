@@ -22,7 +22,7 @@ if LOG_FILE_PATH:
         logging.getLogger().addHandler(file_handler)
         logger.info("Logging to file enabled: %s", LOG_FILE_PATH)
     except Exception as e:
-        logger.error("Failed to configure file logging to %s: %s", LOG_FILE_PATH, e, exp_info=True)
+        logger.error("Failed to configure file logging to %s: %s", LOG_FILE_PATH, e, exc_info=True)
 
 logger.info("Loading environment variables from .env ...")
 if load_dotenv():
@@ -40,10 +40,10 @@ try:
         DRY_RUN,
     )
 except ImportError as e:
-    logger.error("Failed to import bot.katana_bot: %s", e, exp_info=True)
+    logger.error("Failed to import bot.katana_bot: %s", e, exc_info=True)
     raise SystemExit(1)
 except Exception as e:
-    logger.error("Unexpected error importing bot: %s", e, exp_info=True)
+    logger.error("Unexpected error importing bot: %s", e, exc_info=True)
     raise SystemExit(1)
 
 
@@ -63,7 +63,7 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         logger.info("Bot interrupted by user (Ctrl+C).")
     except Exception as e:
-        logger.error("Unexpected error while running the bot: %s", e, exp_info=True)
+        logger.error("Unexpected error while running the bot: %s", e, exc_info=True)
     finally:
         logger.info("Shutdown sequence...")
         stop_heartbeat_thread()
