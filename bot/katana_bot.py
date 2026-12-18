@@ -24,7 +24,7 @@ def _write_heartbeat(file_path: str):
         with open(file_path, "w") as f:
             f.write(datetime.now(timezone.utc).isoformat())
     except Exception as e:
-        logger.error("Failed to write heartbeat to %s: %s", file_path, e, exp_info=True)
+        logger.error("Failed to write heartbeat to %s: %s", file_path, e, exc_info=True)
 
 
 def _heartbeat_loop(file_path: str, interval: int):
@@ -310,7 +310,7 @@ def _register_handlers(bot_instance):
                 error_id,
                 message.chat.id,
                 e,
-                exp_info=True,
+                exc_info=True,
             )
             try:
                 bot_instance.reply_to(
@@ -322,7 +322,7 @@ def _register_handlers(bot_instance):
                     "[ErrorID: %s] Failed to send error reply: %s",
                     error_id,
                     ex_reply,
-                    exp_info=True,
+                    exc_info=True,
                 )
 
 
