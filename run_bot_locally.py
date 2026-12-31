@@ -2,6 +2,9 @@ import os
 import logging
 from dotenv import load_dotenv
 
+# Load .env before reading any logging or bot configuration.
+load_dotenv()
+
 # Настройка логирования до загрузки остальных модулей бота, чтобы видеть все с самого начала
 # Устанавливаем базовый уровень INFO
 log_level_str = os.getenv('LOG_LEVEL', 'INFO').upper()
@@ -16,7 +19,7 @@ LOG_FILE_PATH = os.getenv('LOG_FILE_PATH')
 if LOG_FILE_PATH:
     try:
         # Убедимся, что директория для лог-файла существует
-        os.makedirs(os.path.dirname(LOG_FILE_PATH), exist_ok=True)
+        os.makedirs(os.path.dirname(LOG_FILE_PATH) or '.', exist_ok=True)
         file_handler = logging.FileHandler(LOG_FILE_PATH, mode='a', encoding='utf-8')
         file_handler.setLevel(log_level)
         file_formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -27,7 +30,7 @@ if LOG_FILE_PATH:
         logger.error(f"❌ Failed to configure file logging to {LOG_FILE_PATH}: {e}", exc_info=True)
 
 logger.info("Attempting to load environment variables from .env file...")
-if load_dotenv():
+if os.path.exists('.env'):
     logger.info("✅ .env file loaded successfully (or was already loaded).")
 else:
     logger.warning("⚠️ .env file not found. Relying on system environment variables if already set.")
