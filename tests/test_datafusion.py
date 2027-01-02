@@ -32,10 +32,11 @@ def test_datafusion_sends_chat_history_and_returns_text():
     }
 
 
-def test_datafusion_requires_api_key():
+def test_datafusion_without_key_fails_only_when_inference_is_requested():
     with patch.dict("os.environ", {}, clear=True):
-        with pytest.raises(NLPAuthenticationError):
-            DataFusion(api_key="")
+        client = DataFusion(api_key="")
+        with pytest.raises(NLPAuthenticationError, match="not configured"):
+            client.get_response([{"role": "user", "content": "Hello"}])
 
 
 @pytest.mark.parametrize("history", [[], None, [{"role": "tool", "content": "bad"}], [{"role": "user"}]])
