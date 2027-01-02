@@ -39,10 +39,6 @@ class DataFusion:
         ).rstrip("/")
         self.model = model or os.getenv("KATANA_LLM_MODEL") or "gpt-4o-mini"
         self.timeout = timeout
-        if not self.api_key:
-            raise NLPAuthenticationError(
-                "KATANA_LLM_API_KEY (or OPENAI_API_KEY) is not configured."
-            )
         if not self.model:
             raise NLPBadRequestError("KATANA_LLM_MODEL must not be empty.")
         if not self.base_url.startswith("https://"):
@@ -50,6 +46,10 @@ class DataFusion:
 
     def get_response(self, history: list[dict]) -> str:
         """Send validated chat history to an OpenAI-compatible chat endpoint."""
+        if not self.api_key:
+            raise NLPAuthenticationError(
+                "KATANA_LLM_API_KEY (or OPENAI_API_KEY) is not configured."
+            )
         if not isinstance(history, list) or not history:
             raise NLPBadRequestError("Conversation history must be a non-empty list.")
 
